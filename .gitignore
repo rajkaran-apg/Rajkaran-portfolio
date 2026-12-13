@@ -1,0 +1,15 @@
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Archives & OS files
+*.zip
+.DS_Store
+Thumbs.db
