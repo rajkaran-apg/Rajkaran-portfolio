@@ -218,7 +218,10 @@ export const MobileExperience: React.FC<MobileExperienceProps> = ({ onOpenSecret
                 01 & 02: MOBILE COMMAND CENTER
                ========================================================= */}
             {activeSection === 'm-command' && (
-              <section id="m-command">
+              <section
+                id="m-command"
+                className="flex min-h-[calc(100dvh-8.5rem)] flex-col justify-between gap-3.5"
+              >
                 <div className="clip-tactical border border-[#ECE8E1]/15 bg-[#0F1318] p-4">
                   <div className="flex items-center gap-3.5 border-b border-[#ECE8E1]/10 pb-4">
                     <div className="clip-tactical-sm h-20 w-20 shrink-0 overflow-hidden border border-[#FF4655]/60 bg-[#080A0D]">
@@ -330,6 +333,72 @@ export const MobileExperience: React.FC<MobileExperienceProps> = ({ onOpenSecret
                       <span className="block font-bold">{t.nav.range}</span>
                     </button>
                   </div>
+                </div>
+
+                {/* Bottom Fill Panels — Core Stack & Featured Live Deployment */}
+                <div className="space-y-3">
+                  {/* Core Tech Telemetry Strip */}
+                  <div className="clip-tactical border border-[#ECE8E1]/12 bg-[#0F1318] p-3.5">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="font-mono-tech text-[10px] font-semibold tracking-[0.18em] text-[#FF4655]">
+                        CORE STACK // READY
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          play('nav');
+                          navigateMobile('m-dossier');
+                        }}
+                        className="font-mono-tech text-[10px] font-semibold text-[#ECE8E1] active:text-[#FF4655]"
+                      >
+                        {t.hero.ctaDossier} →
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {[
+                        'React',
+                        'TypeScript',
+                        'Node.js',
+                        'PostgreSQL',
+                        'Socket.IO',
+                        'Tailwind CSS',
+                        'Cyber Security',
+                      ].map((tech) => (
+                        <span
+                          key={tech}
+                          className="border border-[#ECE8E1]/12 bg-[#151A22] px-2 py-0.5 font-mono-tech text-[10px] text-[#ECE8E1]/90"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Featured Live Mission Strip */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      play('nav');
+                      navigateMobile('m-missions');
+                    }}
+                    className="clip-tactical flex w-full items-center justify-between border border-[#ECE8E1]/12 bg-[#0F1318] p-3.5 text-left active:border-[#FF4655]"
+                  >
+                    <div className="min-w-0 pr-3">
+                      <div className="flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22C55E]" />
+                        <span className="font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#22C55E]">
+                          FEATURED DEPLOYMENT · LIVE
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate font-display text-lg font-bold tracking-wide text-[#ECE8E1]">
+                        01 // RAPIDRESQ — EMERGENCY RESPONSE
+                      </p>
+                      <p className="truncate font-mono-tech text-[10px] text-[#9AA4B2]">
+                        B.TECH CSE (CYBERSEC) · AITR INDORE · 2024–2028
+                      </p>
+                    </div>
+                    <ArrowUpRight className="h-5 w-5 shrink-0 text-[#FF4655]" />
+                  </button>
                 </div>
               </section>
             )}
